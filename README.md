@@ -210,8 +210,8 @@ python spark_consumer.py
 
 ## 👥 Collaborators
 This project is a collaborative effort by our team:
+* **Anuj** — [GitHub Profile](https://github.com/animus08)
 * **Nishtha** — [GitHub Profile](https://github.com/novnishtha)
 * **Riya** — [GitHub Profile](https://github.com/Riyag012)
 * **Pulkit** — [GitHub Profile](https://github.com/pulkitjn3010)
 * **Shivansh** — [GitHub Profile](https://github.com/sh1vanshgaur)
-* **Anuj** — [GitHub Profile](https://github.com/animus08)
