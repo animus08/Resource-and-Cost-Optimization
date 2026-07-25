@@ -1,4 +1,4 @@
-# Big Data Platform: Resource and Cost Optimization
+# Resource and Cost Optimization
 
 ![Apache Spark](https://img.shields.io/badge/Apache_Spark-DF5A16?style=for-the-badge&logo=apachespark&logoColor=white)
 ![Delta Lake](https://img.shields.io/badge/Delta_Lake-04ADF2?style=for-the-badge&logo=deltalake&logoColor=white)
@@ -26,29 +26,41 @@ This repository consolidates 5 modular projects, demonstrating technical compete
 ---
 
 ## 📁 Project Structure
-
 ```text
 resource-and-cost-optimization/
 ├── 1-spark-optimizations/           # PySpark optimization notebooks
-│   ├── notebooks/                    # (Partitioning, Joins, Caching, Salting)
-│   └── data/                         # Sample parquet datasets
+│   ├── notebooks/                    # (01-partition-tuning to 07-arrow-optimizations)
+│   ├── data/                         # Sample datasets
+│   └── requirements.txt              # Python packages file
 ├── 2-delta-optimizations/           # Delta Lake storage benchmarks
-│   ├── notebooks/                    # (Compaction, Z-Ordering, Liquid Clustering)
-│   └── raw_data/                     # Raw source files (H2O.ai benchmark)
-├── 3-cluster-management/            # Cluster Management
+│   ├── notebooks/                    # (delta-optimizations, mergeOperation)
+│   └── requirements.txt              # Python packages file
+├── 3-cluster-management/            # Standalone & Minikube Spark configurations
 │   ├── app.py                        # PySpark job script
+│   ├── Dockerfile                    # Spark client container definition
 │   ├── docker-compose.yml            # Standalone Spark cluster config
-│   └── spark-submit-pod.yaml         # Kubernetes pod submit yaml
-├── 4-multi-node-kubernetes-scaling/ # Kind cluster topologies
+│   ├── rbac.yaml                     # Kubernetes Role-Based Access Controls
+│   └── spark-submit-pod.yaml         # Kubernetes driver pod submit manifest
+├── 4-multi-node-kubernetes-scaling/ # Kind multi-node scaling configs
 │   ├── transformations.py            # Cluster-mode PySpark script
 │   ├── Dockerfile                    # Custom executor image definition
-│   └── kind-config.yaml              # Multi-node topology mapping
+│   ├── kind-config.yaml              # Multi-node topology mapping
+│   ├── rbac.yaml                     # Kubernetes Role-Based Access Control configuration
+│   ├── spark-dynamic-job.yaml        # Dynamic resource allocation job setup
+│   ├── spark-notaqe.yaml             # Spark job configuration without AQE
+│   └── static-job-spark.yaml         # Spark job configuration with AQE
 ├── 5-realtime-streaming-pipeline/   # Fault-tolerant streaming system
 │   ├── spark_consumer.py             # Stream deduplication & Delta merge script
 │   ├── docker-compose.yml            # Zookeeper, Kafka, ClickHouse infrastructure
-│   └── generate_static_data.py       # Mock data generators
+│   ├── generate_static_data.py       # Mock event dataset generator
+│   ├── producer.py                   # Kafka event streaming producer
+│   ├── bulk_import.py                # Batch Kafka ingest script
+│   └── analyze_batch_performance.py  # ClickHouse analytical queries
 └── README.md                         # Master portfolio documentation
 ```
+
+
+
 
 ---
 
